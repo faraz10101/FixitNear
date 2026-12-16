@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@layer components {
+  .btn { @apply inline-block border border-black bg-black px-5 py-2.5 text-sm font-medium text-white hover:bg-white hover:text-black cursor-pointer; }
+  .btn-outline { @apply inline-block border border-black bg-white px-5 py-2.5 text-sm font-medium text-black hover:bg-black hover:text-white cursor-pointer; }
+  .field { @apply mt-1 w-full border border-neutral-400 bg-white px-3 py-2.5 text-sm focus:border-black focus:outline-2 focus:outline-black; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes draw { from { stroke-dashoffset: 700; } }
+@keyframes pop { from { opacity: 0; transform: scale(.8); } }
+.fade-in { animation: rise .5s ease both; }
+.float { animation: float 3s ease-in-out infinite; }
+.draw * { stroke-dasharray: 700; animation: draw 1.6s ease both; }
+.pop { animation: pop .3s ease both; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
